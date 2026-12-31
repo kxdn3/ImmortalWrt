@@ -17,7 +17,7 @@
 | 不会产出 | ISO、rootfs.tar.gz、单独的 rootfs.img、VMDK、VDI、VHDX、QCOW2 |
 | 默认 IP | **10.0.0.1** |
 | 默认端口 | LAN = `eth0`，WAN = `eth1` |
-| 默认主题 | **Argon**（固件内另含 Bootstrap 及暗/亮变体，可在界面切换） |
+| 默认主题 | **Vantage**（`luci-theme-vantage` + 实时仪表盘 `luci-app-vantage`；固件内另含 Argon、Bootstrap，可在界面切换） |
 | 默认 Shell | **zsh** |
 | 界面语言 | 跟随浏览器（`lang='auto'`）：中文浏览器自动显示简体中文，无需手动切换 |
 | Kernel 分区 | 16 MiB |
@@ -28,7 +28,8 @@
 
 - **Nikki** (`luci-app-nikki`) — 代理
 - **Lucky** (`luci-app-lucky`)
-- **Argon 主题** (`luci-theme-argon`) — 默认主题
+- **Vantage 主题 + 实时仪表盘** (`luci-theme-vantage` + `luci-app-vantage`) — **默认主题**。登录后的首页是实时仪表盘：实时流量、CPU、内存、在线终端、连接跟踪、网络拓扑（点击节点看详情）、网络信息（PPPoE / 网关 / DNS / IPv6 / Tailscale）、物理网口（速率、累计收发、所属接口）；主题自带图标侧栏、`Ctrl+K` 命令面板和 8 套明暗调色板。另含 `luci-app-vantage-tailscale`（仪表盘里的 Tailscale 状态磁贴，只读）与简体中文语言包
+- **Argon 主题** (`luci-theme-argon`) — 可选主题（已在界面「系统 → 语言和界面」中保留，可随时切回）
 - **DiskMan** (`luci-app-diskman`)
 - **DockerMan** (`luci-app-dockerman`，含 `docker` / `dockerd` / `containerd` / `runc` 运行时)
 - **UPnP / NAT-PMP** (`luci-app-upnp`)
@@ -45,6 +46,7 @@
 
 - **光猫管理页访问**：WAN 口（eth1）自动配置 192.168.0.2 / 192.168.1.2 双网段地址，局域网可直接访问桥接光猫管理页（192.168.0.1 或 192.168.1.1），已并入 wan 防火墙区
 - **时区**：出厂默认为 UTC 时自动设为北京时间（GMT+8）
+- **默认主题**：首次开机最后执行 `zzzz-vantage-theme`，将 `luci.main.mediaurlbase` 指向 `/luci-static/vantage`（排在 Argon / Vantage 各自的 `30_luci-theme-*` 首启脚本之后，避免默认主题被改回 Argon）
 
 **每次开机自动生效**：
 

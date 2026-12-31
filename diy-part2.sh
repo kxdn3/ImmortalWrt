@@ -13,9 +13,27 @@
 # 修改默认 IP 为 10.0.0.1
 sed -i 's/192.168.1.1/10.0.0.1/g' package/base-files/files/bin/config_generate
 
-# 默认主题改为 Argon（使用作者源 jerrykuku/luci-theme-argon 2.4.8，
-# 已在 diy-part1.sh 中 clone 并移除官方 feed 同名包；fluent 仍保留可随时切回）
-sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/Makefile
+# ========== 默认主题改为 Vantage ==========
+# 主题包来自 diy-part1.sh 添加的 vantage feed（luci-theme-vantage + luci-app-vantage）。
+#
+# 注意：ImmortalWrt master 的默认主题依赖在 feeds/luci/collections/luci-light/Makefile
+# （luci 集合只依赖 luci-light + luci-app-package-manager，本身已不含任何主题），
+# 原脚本改的 collections/luci/Makefile 里没有 luci-theme-bootstrap，是个空操作。
+# 这里改 luci-light 的 +luci-theme-bootstrap → +luci-theme-vantage，让 luci 元包默认带入
+# Vantage；Bootstrap / Argon 仍由 .config 显式选中安装，可在 系统 → 语言和界面 切换
+# （Argon 卸载时的回退也依赖 Bootstrap 存在）。
+# 首次开机的最终选中由 files/etc/uci-defaults/zzzz-vantage-theme 保证（排在所有
+# 30_luci-theme-* 之后执行，避免被 Argon / Bootstrap 的首启脚本按字母序抢先或覆盖）。
+LIGHT_MK=feeds/luci/collections/luci-light/Makefile
+if [ -f "$LIGHT_MK" ] && grep -q 'luci-theme-bootstrap' "$LIGHT_MK"; then
+    sed -i 's/luci-theme-bootstrap/luci-theme-vantage/g' "$LIGHT_MK"
+    echo ">>> 默认主题：luci-light 集合的 luci-theme-bootstrap 已替换为 luci-theme-vantage"
+elif [ -f "$LIGHT_MK" ] && grep -q 'luci-theme-vantage' "$LIGHT_MK"; then
+    echo ">>> 默认主题：luci-light 集合已依赖 luci-theme-vantage"
+else
+    echo "!! 未在 $LIGHT_MK 找到 luci-theme-bootstrap，集合默认主题未修改" >&2
+    echo "!! 首启仍由 files/etc/uci-defaults/zzzz-vantage-theme 选中 Vantage" >&2
+fi
 
 # 修改主机名（可选）
 # sed -i 's/ImmortalWrt/MyRouter/g' package/base-files/files/bin/config_generate
@@ -76,7 +94,13 @@ CONFIG_PACKAGE_mihomo-meta=y
 CONFIG_PACKAGE_luci-i18n-nikki-zh_Hans=y
 CONFIG_PACKAGE_luci-app-lucky=y
 CONFIG_PACKAGE_lucky=y
-# CONFIG_PACKAGE_luci-theme-fluent is not set  # 默认主题为 argon
+# CONFIG_PACKAGE_luci-theme-fluent is not set
+# 默认主题 Vantage（主题 + 仪表盘 + 简体中文语言包；Argon/Bootstrap 仍保留为可选主题）
+CONFIG_PACKAGE_luci-theme-vantage=y
+CONFIG_PACKAGE_luci-app-vantage=y
+CONFIG_PACKAGE_luci-app-vantage-tailscale=y
+CONFIG_PACKAGE_luci-i18n-vantage-zh-cn=y
+CONFIG_PACKAGE_luci-i18n-vantage-theme-zh-cn=y
 CONFIG_PACKAGE_luci-theme-argon=y
 CONFIG_PACKAGE_luci-app-diskman=y
 CONFIG_PACKAGE_luci-app-dockerman=y
