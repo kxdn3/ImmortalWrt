@@ -4,7 +4,7 @@
 #
 # 集成方式说明：
 #   * 标准 feed（仓库根目录每个子目录即一个包）用 src-git 添加，
-#     例如 Nikki；这样 ./scripts/feeds update/install 能正确处理。
+#     例如 Vantage；这样 ./scripts/feeds update/install 能正确处理。
 #   * 非标准 feed（如 PushBot 仓库根本身就是一个 Makefile）或单包仓库，
 #     直接 git clone 到 package/ 下，不要写成 src-git，否则 feeds update
 #     会报 "target pattern contains no '%'" 之类错误。
@@ -101,12 +101,11 @@ echo ">>> 添加 Vantage 主题 feed"
 grep -q 'src-git vantage ' feeds.conf.default || \
     echo 'src-git vantage https://github.com/anothaDev/luci-theme-vantage.git;main' >> feeds.conf.default
 
-# Nikki：基于 mihomo 的透明代理界面，标准 feed 结构，用 src-git 添加。
-# 仓库自带 mihomo-meta / mihomo-alpha 内核与 geo 处理，不依赖 geoview，
-# 也不依赖 xray/sing-box。选 luci-app-nikki 即自动带入 nikki + mihomo。
-echo ">>> 添加 Nikki feed"
-grep -q 'src-git nikki ' feeds.conf.default || \
-    echo 'src-git nikki https://github.com/nikkinikki-org/OpenWrt-nikki.git;main' >> feeds.conf.default
+# HomeProxy：ImmortalWrt 官方维护的 sing-box 透明代理平台。
+# 已收录在 ImmortalWrt 官方 luci feed（applications/luci-app-homeproxy，随
+# luci feed 同步更新），不需要额外添加第三方 feed（重复添加反而会与官方
+# feed 的同名包冲突）。选包配置见 diy-part2.sh / .config：
+# luci-app-homeproxy + sing-box + luci-i18n-homeproxy-zh-cn。
 
 # luci-app-ttyd-strict：LuCI2 界面的 ttyd（带 zh_Hans 翻译、rpcd 后端），
 # 只做界面层，不带 init/UCI 文件，不跟官方 ttyd 包冲突。

@@ -154,7 +154,7 @@ jobs:
       id: package
       run: |
         cd openwrt
-        # Go 模块缓存不完整会让 yq / mihomo 等 Go 包编译失败
+        # Go 模块缓存不完整会让 sing-box 等 Go 包编译失败
         # （典型报错：build constraints exclude all Go files in dl/go-mod-cache/.../go-isatty@v0.0.20）
         # 旧缓存有可能缺文件，这里强制重新拉取，保证模块目录完整
         if [ -d dl/go-mod-cache ]; then
