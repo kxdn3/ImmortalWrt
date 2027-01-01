@@ -28,7 +28,7 @@
 
 - **HomeProxy** (`luci-app-homeproxy`) — 代理（sing-box 内核，ImmortalWrt 官方维护；支持订阅、节点、分流规则与服务端；内置中文语言包。与其它透明代理插件互斥，只启用一个）
 - **Lucky** (`luci-app-lucky`)
-- **Vantage 主题 + 实时仪表盘** (`luci-theme-vantage` + `luci-app-vantage`) — **默认主题**。登录后的首页是实时仪表盘：实时流量、CPU、内存、在线终端、连接跟踪、网络拓扑（点击节点看详情）、网络信息（PPPoE / 网关 / DNS / IPv6 / Tailscale）、物理网口（速率、累计收发、所属接口）；主题自带图标侧栏、`Ctrl+K` 命令面板和 8 套明暗调色板。另含 `luci-app-vantage-tailscale`（仪表盘里的 Tailscale 状态磁贴，只读）与简体中文语言包
+- **Vantage 主题 + 实时仪表盘** (`luci-theme-vantage` + `luci-app-vantage`) — **默认主题**。登录后的首页是实时仪表盘：实时流量、CPU、内存、在线终端、连接跟踪、网络拓扑（点击节点看详情）、网络信息（PPPoE / 网关 / DNS / IPv6）、物理网口（速率、累计收发、所属接口）；主题自带图标侧栏、`Ctrl+K` 命令面板和 8 套明暗调色板，附简体中文语言包
 - **Argon 主题** (`luci-theme-argon`) — 可选主题（已在界面「系统 → 语言和界面」中保留，可随时切回）
 - **DiskMan** (`luci-app-diskman`)
 - **DockerMan** (`luci-app-dockerman`，含 `docker` / `dockerd` / `containerd` / `runc` 运行时)

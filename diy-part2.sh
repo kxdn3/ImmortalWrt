@@ -103,7 +103,6 @@ CONFIG_PACKAGE_lucky=y
 # 默认主题 Vantage（主题 + 仪表盘 + 简体中文语言包；Argon/Bootstrap 仍保留为可选主题）
 CONFIG_PACKAGE_luci-theme-vantage=y
 CONFIG_PACKAGE_luci-app-vantage=y
-CONFIG_PACKAGE_luci-app-vantage-tailscale=y
 CONFIG_PACKAGE_luci-i18n-vantage-zh-cn=y
 CONFIG_PACKAGE_luci-i18n-vantage-theme-zh-cn=y
 CONFIG_PACKAGE_luci-theme-argon=y

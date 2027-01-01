@@ -94,7 +94,6 @@ clone_pkg \
 #   luci-theme-vantage          外观（图标侧栏、Ctrl+K 命令面板、8 套明暗调色板）
 #   luci-app-vantage            登录后的实时仪表盘（实时流量/CPU/内存、网络拓扑、
 #                               物理网口、在线终端、连接跟踪、网络信息）
-#   luci-app-vantage-tailscale  仪表盘里的 Tailscale 状态磁贴（可选，只读）
 # 默认主题切换见 diy-part2.sh（luci 集合依赖 + .config）与
 # files/etc/uci-defaults/zzzz-vantage-theme（首启最后强制选中）。
 echo ">>> 添加 Vantage 主题 feed"
