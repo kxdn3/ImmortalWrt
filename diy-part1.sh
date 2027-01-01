@@ -31,30 +31,10 @@ clone_pkg() {
 }
 
 # 在 ./scripts/feeds update -a 之后调用：此时 feeds 已更新、install 尚未
-# 运行，适合对 feed 内容做最后的修补（例如摘除失效依赖）。
+# 运行，适合对 feed 内容做最后的修补。
+# 当前无需修补的 feed；保留入口以兼容工作流调用（workflow 会执行本脚本 cleanup）。
 if [ "${1:-}" = "cleanup" ]; then
-    # ------------------------------------------------------------
-    # 摘掉 luci-app-dockerman 对 docker-compose 的依赖
-    # ------------------------------------------------------------
-    # 上游 feeds/packages/utils/docker-compose 目前是坏的：compose
-    # v5.5.1 的 go.mod 与 docker/cli@v29.7.2 不兼容，Go 1.27 下大批
-    # 依赖包无法解析，编译到最后阶段必然失败：
-    #   ERROR: package/feeds/packages/docker-compose failed to build.
-    # 而 luci-app-dockerman 的 ucode/htdocs 代码里并无任何 compose
-    # 调用，它只是 LUCI_DEPENDS 里顺带声明了这个依赖，摘掉即可。
-    # 放在这里执行的时机是正确的：此时 feeds 已更新，install feeds
-    # 尚未运行，改动会被 install 阶段读取。
-    echo ">>> 摘掉 dockerman 的 docker-compose 依赖"
-    dman="feeds/luci/applications/luci-app-dockerman/Makefile"
-    if [ -f "$dman" ]; then
-        sed -i '/^[[:space:]]*+docker-compose[[:space:]]*\\[[:space:]]*$/d' "$dman"
-        sed -i 's/\([[:space:]]\)+docker-compose\([[:space:]]\|\\\|\$\)/\1\2/g' "$dman"
-        echo "    - 已处理 $dman"
-        sed -n '/^LUCI_DEPENDS/,/^$/p' "$dman" | sed 's/^/      /'
-    else
-        echo "    ! 未找到 $dman（可能路径变动），跳过"
-    fi
-
+    echo ">>> cleanup: 当前没有需要清理/修补的 feed 内容"
     exit 0
 fi
 

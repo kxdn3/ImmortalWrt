@@ -30,7 +30,6 @@
 - **Lucky** (`luci-app-lucky`)
 - **Vantage 主题 + 实时仪表盘** (`luci-theme-vantage` + `luci-app-vantage`) — **默认主题**。登录后的首页是实时仪表盘：实时流量、CPU、内存、在线终端、连接跟踪、网络拓扑（点击节点看详情）、网络信息（PPPoE / 网关 / DNS / IPv6）、物理网口（速率、累计收发、所属接口）；主题自带图标侧栏、`Ctrl+K` 命令面板和 8 套明暗调色板，附简体中文语言包
 - **DiskMan** (`luci-app-diskman`)
-- **DockerMan** (`luci-app-dockerman`，含 `docker` / `dockerd` / `containerd` / `runc` 运行时)
 - **UPnP / NAT-PMP** (`luci-app-upnp`)
 - **PushBot 全能推送** (`luci-app-pushbot`)
 - **SMB4 文件共享** (`luci-app-samba4`，含 wsdd2 Windows 网络发现）

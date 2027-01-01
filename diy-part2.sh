@@ -106,10 +106,8 @@ CONFIG_PACKAGE_luci-app-vantage=y
 CONFIG_PACKAGE_luci-i18n-vantage-zh-cn=y
 CONFIG_PACKAGE_luci-i18n-vantage-theme-zh-cn=y
 CONFIG_PACKAGE_luci-app-diskman=y
-# DiskMan 的 btrfs-progs 选项默认 y，关掉以去掉该冗余依赖声明
-# （注：containerd 本身硬依赖 btrfs-progs，故 btrfs-progs 仍会编入固件）
+# DiskMan 的 btrfs-progs 选项默认 y，关掉后不再编入 btrfs-progs（不使用 btrfs）
 # CONFIG_PACKAGE_luci-app-diskman_INCLUDE_btrfs_progs is not set
-CONFIG_PACKAGE_luci-app-dockerman=y
 CONFIG_PACKAGE_luci-app-pushbot=y
 CONFIG_PACKAGE_ttyd=y
 CONFIG_PACKAGE_luci-app-ttyd-strict=y
@@ -123,8 +121,6 @@ CONFIG_PACKAGE_zsh=y
 # CONFIG_PACKAGE_zsh-completions is not set
 
 # 常用依赖/辅助
-CONFIG_PACKAGE_docker=y
-CONFIG_PACKAGE_dockerd=y
 CONFIG_PACKAGE_block-mount=y
 CONFIG_PACKAGE_e2fsprogs=y
 CONFIG_PACKAGE_fdisk=y
