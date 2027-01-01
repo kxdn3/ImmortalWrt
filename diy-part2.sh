@@ -91,7 +91,12 @@ cat >> .config << 'EOF'
 CONFIG_PACKAGE_luci-app-nikki=y
 CONFIG_PACKAGE_nikki=y
 CONFIG_PACKAGE_mihomo-meta=y
-CONFIG_PACKAGE_luci-i18n-nikki-zh_Hans=y
+CONFIG_PACKAGE_luci-i18n-nikki-zh-cn=y
+# 依赖显式列出（nikki 包自身也会带入，写明便于核对/避免 defconfig 变动）
+CONFIG_PACKAGE_kmod-nft-socket=y
+CONFIG_PACKAGE_kmod-dummy=y
+CONFIG_PACKAGE_ip-full=y
+CONFIG_PACKAGE_yq=y
 CONFIG_PACKAGE_luci-app-lucky=y
 CONFIG_PACKAGE_lucky=y
 # CONFIG_PACKAGE_luci-theme-fluent is not set
@@ -107,7 +112,7 @@ CONFIG_PACKAGE_luci-app-dockerman=y
 CONFIG_PACKAGE_luci-app-pushbot=y
 CONFIG_PACKAGE_ttyd=y
 CONFIG_PACKAGE_luci-app-ttyd-strict=y
-CONFIG_PACKAGE_luci-i18n-ttyd-strict-zh_Hans=y
+CONFIG_PACKAGE_luci-i18n-ttyd-strict-zh-cn=y
 CONFIG_PACKAGE_iputils-arping=y
 CONFIG_PACKAGE_jq=y
 
@@ -127,7 +132,7 @@ CONFIG_PACKAGE_parted=y
 CONFIG_PACKAGE_luci-app-samba4=y
 CONFIG_PACKAGE_samba4-server=y
 CONFIG_PACKAGE_wsdd2=y
-CONFIG_PACKAGE_luci-i18n-samba4-zh_Hans=y
+CONFIG_PACKAGE_luci-i18n-samba4-zh-cn=y
 CONFIG_PACKAGE_autosamba=y
 EOF
 
