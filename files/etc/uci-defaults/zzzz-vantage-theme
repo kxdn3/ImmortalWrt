@@ -2,11 +2,11 @@
 # 首次开机执行一次（uci-defaults，成功后自动删除）：确保默认主题为 Vantage。
 #
 # 为什么还要这个脚本：
-#   uci-defaults 按文件名排序执行。luci-theme-argon 与 luci-theme-vantage 各自都带
-#   30_luci-theme-* 首启脚本，首次开机时都会把自己设为 luci.main.mediaurlbase
-#   （30_luci-theme-argon 先跑，30_luci-theme-vantage 后跑，目前碰巧 vantage 胜出）。
-#   一旦上游改脚本名或顺序，默认主题就可能回落。这里用排在所有脚本之后的 zzzz- 脚本
-#   再显式选中一次（Vantage 官方文档也建议以 zzzz-vantage-theme 这样做）。
+#   uci-defaults 按文件名排序执行。主题包（如 luci-theme-vantage、luci-theme-bootstrap）
+#   各自带 30_luci-theme-* 首启脚本，首次开机时都会把自己设为 luci.main.mediaurlbase
+#   （vantage 字母序靠后，目前碰巧 vantage 胜出）。一旦上游改脚本名或顺序，默认主题
+#   就可能回落。这里用排在所有脚本之后的 zzzz- 脚本再显式选中一次
+#   （Vantage 官方文档也建议以 zzzz-vantage-theme 这样做）。
 #
 # 仅当主题已安装（/www/luci-static/vantage 存在）时才设置，避免把 mediaurlbase
 # 指到一个不存在的主题上导致 LuCI 白屏。

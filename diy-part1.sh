@@ -55,38 +55,12 @@ if [ "${1:-}" = "cleanup" ]; then
         echo "    ! 未找到 $dman（可能路径变动），跳过"
     fi
 
-    # ------------------------------------------------------------
-    # 删掉官方 feed 里的 luci-theme-argon，改用作者源（jerrykuku）
-    # ------------------------------------------------------------
-    # 上面已把 jerrykuku 的 argon clone 到 package/luci-theme-argon，
-    # 这里把 feeds/luci/themes/luci-theme-argon 删掉，否则 feeds install 时
-    # 会和作者源出现同名包（luci-theme-argon）冲突 / 互相覆盖。
-    # 注意：必须在 feeds update 之后、feeds install 之前执行（本 cleanup 模式即此时机）。
-    echo ">>> 移除官方 luci-theme-argon（改作者源）"
-    off_argon="feeds/luci/themes/luci-theme-argon"
-    if [ -d "$off_argon" ]; then
-        rm -rf "$off_argon"
-        echo "    - 已移除 $off_argon"
-    else
-        echo "    ! 未找到 $off_argon（可能路径变动），跳过"
-    fi
-
     exit 0
 fi
 
 # Fluent 主题未启用（默认主题为 Vantage，无需第三个主题以缩小体积）
 # 如需启用，取消下一行注释：
 # echo 'src-git fluent https://github.com/LazuliKao/luci-theme-fluent.git;main' >> feeds.conf.default
-
-# Argon 用作者源（jerrykuku/luci-theme-argon），不要用 ImmortalWrt 官方 feed。
-# 作者源版本 2.4.8（beta.1，2026-10-09 发布，仍在持续更新），官方 feed 停在 2.4.7（2026-08-24）。
-# 仓库根目录即 Makefile（单包仓库，已用 $(TOPDIR)/feeds/luci/luci.mk 绝对路径），直接 clone 到
-# package/；同时在 cleanup 阶段删掉官方 feed 里的同名包，避免重复/冲突。
-# 注：Argon 现在保留为可选主题（固件内仍安装，可在 系统 → 语言和界面 切换），默认主题已改为 Vantage。
-echo ">>> 添加 Argon 主题（作者源 jerrykuku，可选主题）"
-clone_pkg \
-    https://github.com/jerrykuku/luci-theme-argon \
-    package/luci-theme-argon
 
 # Vantage 主题 + 实时仪表盘（作者源 anothaDev，目标 OpenWrt 25.12 / 24.10）。
 # 仓库是标准 feed 结构：根目录下每个子目录即一个包，因此用 src-git 添加，

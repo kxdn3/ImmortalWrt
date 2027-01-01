@@ -20,10 +20,10 @@ sed -i 's/192.168.1.1/10.0.0.1/g' package/base-files/files/bin/config_generate
 # （luci 集合只依赖 luci-light + luci-app-package-manager，本身已不含任何主题），
 # 原脚本改的 collections/luci/Makefile 里没有 luci-theme-bootstrap，是个空操作。
 # 这里改 luci-light 的 +luci-theme-bootstrap → +luci-theme-vantage，让 luci 元包默认带入
-# Vantage；Bootstrap / Argon 仍由 .config 显式选中安装，可在 系统 → 语言和界面 切换
-# （Argon 卸载时的回退也依赖 Bootstrap 存在）。
+# Vantage；Bootstrap 仍由 .config 显式选中安装，作为主题被卸载时的回退，可在
+# 系统 → 语言和界面 切换。
 # 首次开机的最终选中由 files/etc/uci-defaults/zzzz-vantage-theme 保证（排在所有
-# 30_luci-theme-* 之后执行，避免被 Argon / Bootstrap 的首启脚本按字母序抢先或覆盖）。
+# 30_luci-theme-* 之后执行，避免被其他主题的首启脚本按字母序抢先或覆盖）。
 LIGHT_MK=feeds/luci/collections/luci-light/Makefile
 if [ -f "$LIGHT_MK" ] && grep -q 'luci-theme-bootstrap' "$LIGHT_MK"; then
     sed -i 's/luci-theme-bootstrap/luci-theme-vantage/g' "$LIGHT_MK"
@@ -100,13 +100,15 @@ CONFIG_PACKAGE_ip-full=y
 CONFIG_PACKAGE_luci-app-lucky=y
 CONFIG_PACKAGE_lucky=y
 # CONFIG_PACKAGE_luci-theme-fluent is not set
-# 默认主题 Vantage（主题 + 仪表盘 + 简体中文语言包；Argon/Bootstrap 仍保留为可选主题）
+# 默认主题 Vantage（主题 + 仪表盘 + 简体中文语言包；Bootstrap 仍保留为回退主题）
 CONFIG_PACKAGE_luci-theme-vantage=y
 CONFIG_PACKAGE_luci-app-vantage=y
 CONFIG_PACKAGE_luci-i18n-vantage-zh-cn=y
 CONFIG_PACKAGE_luci-i18n-vantage-theme-zh-cn=y
-CONFIG_PACKAGE_luci-theme-argon=y
 CONFIG_PACKAGE_luci-app-diskman=y
+# DiskMan 的 btrfs-progs 选项默认 y，关掉以去掉该冗余依赖声明
+# （注：containerd 本身硬依赖 btrfs-progs，故 btrfs-progs 仍会编入固件）
+# CONFIG_PACKAGE_luci-app-diskman_INCLUDE_btrfs_progs is not set
 CONFIG_PACKAGE_luci-app-dockerman=y
 CONFIG_PACKAGE_luci-app-pushbot=y
 CONFIG_PACKAGE_ttyd=y
@@ -117,7 +119,8 @@ CONFIG_PACKAGE_jq=y
 
 # zsh 相关
 CONFIG_PACKAGE_zsh=y
-# CONFIG_PACKAGE_zsh-completions is not set  # 补全非必需
+# 补全非必需
+# CONFIG_PACKAGE_zsh-completions is not set
 
 # 常用依赖/辅助
 CONFIG_PACKAGE_docker=y
