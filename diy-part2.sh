@@ -90,6 +90,9 @@ cat >> .config << 'EOF'
 # === 用户要求的插件 ===
 CONFIG_PACKAGE_luci-app-homeproxy=y
 CONFIG_PACKAGE_sing-box=y
+# 关闭 sing-box 的 naive 出站（默认 y）：否则依赖 libcronet -> 需 host 工具 gn，
+# 而 gn 在 ubuntu-22.04 runner 上用宿主 clang 构建失败（不支持 -std=c++23）
+# CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND is not set
 CONFIG_PACKAGE_luci-i18n-homeproxy-zh-cn=y
 # 依赖：kmod-nft-tproxy 已在基础 .config 的「网络常用」中选中；firewall4 为默认包，这里显式写下；
 # kmod-tun、kmod-inet-diag、kmod-netlink-diag、ca-bundle 由 sing-box 依赖带入
