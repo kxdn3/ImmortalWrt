@@ -184,20 +184,6 @@ jobs:
           exit 1
         fi
         echo "OK: .config 中已无 Realtek 网卡驱动"
-        # 关闭 sing-box 的 naive 出站（上游 def_bool y）：
-        # 开启会依赖 libcronet（Chromium 网络栈），其 PKG_BUILD_DEPENDS 是 gn/host；
-        # gn 在 ubuntu-22.04 runner 上用宿主 clang 编译，不支持 -std=c++23，必然报
-        #   error: invalid value 'c++23' in '-std=c++23'
-        # 并且 libcronet 体积大、编译耗时长。这里在 defconfig 之后强制反选并复核，
-        # 避免 .config 里写对了仍被 defconfig 恢复成 y。
-        sed -i 's/^CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND=y/# CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND is not set/' .config
-        grep -q '^# CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND is not set' .config || \
-          echo '# CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND is not set' >> .config
-        if grep -q '^CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND=y' .config; then
-          echo "!! SING_BOX_BUILD_NAIVE_OUTBOUND 仍为 y，将触发 gn/libcronet 编译失败"
-          exit 1
-        fi
-        echo "OK: 已关闭 sing-box naive 出站（不编译 libcronet / host gn）"
         # immortalwrt/master 的 CONFIG_CCACHE 定义在 Config-devel.in（依赖 DEVEL），
         # make defconfig 会因依赖不满足把它丢弃，导致 ccache 全程不生效（0 命中、存 218B 空包）。
         # 必须在 defconfig 之后重新写入；后续 make 直接读 .config，不再跑 defconfig，故能真正挂上 ccache。

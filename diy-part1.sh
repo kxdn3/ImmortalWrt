@@ -31,10 +31,33 @@ clone_pkg() {
 }
 
 # 在 ./scripts/feeds update -a 之后调用：此时 feeds 已更新、install 尚未
-# 运行，适合对 feed 内容做最后的修补。
-# 当前无需修补的 feed；保留入口以兼容工作流调用（workflow 会执行本脚本 cleanup）。
+# 运行，适合对 feed 内容做最后的修补。workflow 在 feeds update 后会调用
+# 本脚本 cleanup，下面在这里执行必要的 feed 补丁。
 if [ "${1:-}" = "cleanup" ]; then
-    echo ">>> cleanup: 当前没有需要清理/修补的 feed 内容"
+    # ------------------------------------------------------------
+    # 关闭 sing-box 的 naive 出站（避免编译 libcronet / host gn）
+    # ------------------------------------------------------------
+    # 上游 sing-box 1.14.10 的 SING_BOX_BUILD_NAIVE_OUTBOUND 是 def_bool y 的无 prompt
+    # 符号：在 .config 里写 `is not set` 会被 kconfig 忽略（make 告警 configuration is
+    # out of sync，随后回到 y），所以必须改包 Makefile 才能关掉。
+    # 开启它会让 sing-box 依赖 libcronet（Chromium 网络栈），而 libcronet 的
+    # PKG_BUILD_DEPENDS:=gn/host；gn 在 ubuntu-22.04 runner 上用宿主 clang（14/15）
+    # 编译，不支持 -std=c++23：
+    #   error: invalid value 'c++23' in '-std=c++23'
+    # 并且 libcronet 体积大、编译耗时长。用不到 naiveproxy 协议，改为默认关闭。
+    SB_MK="feeds/packages/net/sing-box/Makefile"
+    if [ -f "$SB_MK" ]; then
+        sed -i 's/+SING_BOX_BUILD_NAIVE_OUTBOUND:libcronet//g' "$SB_MK"
+        sed -i '/^[[:space:]]*config SING_BOX_BUILD_NAIVE_OUTBOUND[[:space:]]*$/{n;s/def_bool y/def_bool n/}' "$SB_MK"
+        if grep -q 'SING_BOX_BUILD_NAIVE_OUTBOUND:libcronet' "$SB_MK" || \
+           ! grep -A2 'config SING_BOX_BUILD_NAIVE_OUTBOUND' "$SB_MK" | grep -q 'def_bool n'; then
+            echo "!! sing-box Makefile 补丁失败（上游可能已改动），请检查 $SB_MK" >&2
+            exit 1
+        fi
+        echo "    - 已关闭 sing-box naive 出站（去掉 libcronet 依赖，默认值改为 n）"
+    else
+        echo "    ! 未找到 $SB_MK（可能路径变动），跳过"
+    fi
     exit 0
 fi
 

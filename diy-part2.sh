@@ -83,6 +83,17 @@ exit 0
 EOF
 chmod +x files/etc/uci-defaults/99-default-zsh
 
+# ========== 双重保险：关闭 sing-box 的 naive 出站 ==========
+# 主补丁在 diy-part1.sh cleanup 中（改 feeds/packages/net/sing-box/Makefile）。
+# 若 feeds install 把包复制到 package/feeds（而非符号链接），那边的修改不会带过来，
+# 这里对 install 后的副本再检查一次；已被改过（符号链接）则不会命中。
+SB_MK_COPY=package/feeds/packages/sing-box/Makefile
+if [ -f "$SB_MK_COPY" ] && grep -q 'SING_BOX_BUILD_NAIVE_OUTBOUND:libcronet' "$SB_MK_COPY"; then
+    sed -i 's/+SING_BOX_BUILD_NAIVE_OUTBOUND:libcronet//g' "$SB_MK_COPY"
+    sed -i '/^[[:space:]]*config SING_BOX_BUILD_NAIVE_OUTBOUND[[:space:]]*$/{n;s/def_bool y/def_bool n/}' "$SB_MK_COPY"
+    echo ">>> 已再次修正 package/feeds 下的 sing-box Makefile（feeds 为复制而非符号链接）"
+fi
+
 # ========== 强制选中常用插件（在 .config 中追加） ==========
 # 注意：这些需要你先有一个基础 .config（选择好目标设备），脚本会追加这些包
 cat >> .config << 'EOF'
@@ -90,9 +101,8 @@ cat >> .config << 'EOF'
 # === 用户要求的插件 ===
 CONFIG_PACKAGE_luci-app-homeproxy=y
 CONFIG_PACKAGE_sing-box=y
-# 关闭 sing-box 的 naive 出站（默认 y）：否则依赖 libcronet -> 需 host 工具 gn，
-# 而 gn 在 ubuntu-22.04 runner 上用宿主 clang 构建失败（不支持 -std=c++23）
-# CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND is not set
+# 注：sing-box 的 naive 出站默认开启会拉入 libcronet / gn 导致编译失败，
+# 但该符号无 prompt，无法在此关闭；由 diy-part1.sh cleanup 改 sing-box Makefile 关闭。
 CONFIG_PACKAGE_luci-i18n-homeproxy-zh-cn=y
 # 依赖：kmod-nft-tproxy 已在基础 .config 的「网络常用」中选中；firewall4 为默认包，这里显式写下；
 # kmod-tun、kmod-inet-diag、kmod-netlink-diag、ca-bundle 由 sing-box 依赖带入
