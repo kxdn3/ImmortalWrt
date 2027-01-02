@@ -58,6 +58,33 @@ if [ "${1:-}" = "cleanup" ]; then
     else
         echo "    ! 未找到 $SB_MK（可能路径变动），跳过"
     fi
+
+    # ------------------------------------------------------------
+    # 修复 HomeProxy「客户端设置」页与新版 luci-base 的 hosts API 不兼容
+    # ------------------------------------------------------------
+    # luci commit cd9cb55（2026-12）给 network.Hosts 新增 getIPHints()，并把
+    # luci-app-firewall 的 tools/firewall.js 改为接收 Hosts 实例
+    # （内部调用 hosts.getIPHints() / hosts.getMACHints()）。
+    # HomeProxy 的 client.js 仍按旧表达式取 data[2]?.hosts（Hosts 实例内部的
+    # 纯对象，没有方法），打开页面会报：
+    #   TypeError: hosts.getIPHints is not a function
+    # 改为直接传 network.getHostHints() 返回的 Hosts 实例即可。
+    # HomeProxy 上游尚未跟进（client.js 最后更新 2026-10），待上游修复后可删。
+    HP_CLIENT="feeds/luci/applications/luci-app-homeproxy/htdocs/luci-static/resources/view/homeproxy/client.js"
+    if [ -f "$HP_CLIENT" ]; then
+        if grep -q 'hosts = data\[2\]?\.hosts;' "$HP_CLIENT"; then
+            sed -i 's/hosts = data\[2\]?\.hosts;/hosts = data[2];/' "$HP_CLIENT"
+            echo "    - 已修复 HomeProxy client.js 的 hosts API 兼容性"
+        fi
+        if grep -q 'hosts = data\[2\]?\.hosts;' "$HP_CLIENT" || \
+           ! grep -q 'hosts = data\[2\];' "$HP_CLIENT"; then
+            echo "!! HomeProxy client.js 补丁校验失败（上游可能已改动），请检查 $HP_CLIENT" >&2
+            exit 1
+        fi
+    else
+        echo "    ! 未找到 $HP_CLIENT（可能路径变动），跳过"
+    fi
+
     exit 0
 fi
 

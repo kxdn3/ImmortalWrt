@@ -26,7 +26,7 @@
 
 ## 已集成插件
 
-- **HomeProxy** (`luci-app-homeproxy`) — 代理（sing-box 内核，ImmortalWrt 官方维护；支持订阅、节点、分流规则与服务端；内置中文语言包。与其它透明代理插件互斥，只启用一个。已关闭 sing-box 的 naive 出站以省去 libcronet / gn，不影响其它协议）
+- **HomeProxy** (`luci-app-homeproxy`) — 代理（sing-box 内核，ImmortalWrt 官方维护；支持订阅、节点、分流规则与服务端；内置中文语言包。与其它透明代理插件互斥，只启用一个。已关闭 sing-box 的 naive 出站以省去 libcronet / gn，不影响其它协议；另在 diy-part1.sh 中修补其 client.js 与新版 luci-base 的 hosts API 兼容问题）
 - **Lucky** (`luci-app-lucky`)
 - **Vantage 主题 + 实时仪表盘** (`luci-theme-vantage` + `luci-app-vantage`) — **默认主题**。登录后的首页是实时仪表盘：实时流量、CPU、内存、在线终端、连接跟踪、网络拓扑（点击节点看详情）、网络信息（PPPoE / 网关 / DNS / IPv6）、物理网口（速率、累计收发、所属接口）；主题自带图标侧栏、`Ctrl+K` 命令面板和 8 套明暗调色板，附简体中文语言包
 - **DiskMan** (`luci-app-diskman`)
